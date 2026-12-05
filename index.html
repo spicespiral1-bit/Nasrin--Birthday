@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="A beautiful interactive birthday surprise."
+    >
+
+    <title>Birthday Surprise ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- Background -->
+
+    <div class="stars"></div>
+
+    <div class="background-glow"></div>
+
+
+    <!-- Music -->
+
+    <audio
+        id="birthdayMusic"
+        loop
+        preload="auto"
+    >
+
+        <source
+            src="music.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+    <!-- =====================================================
+         SCREEN 1
+    ====================================================== -->
+
+    <section
+        id="intro"
+        class="screen active"
+    >
+
+        <div class="intro-content">
+
+            <div class="intro-heart">
+                ♥
+            </div>
+
+            <p class="eyebrow">
+                A little birthday surprise for my dearest Pakhi
+            </p>
+
+            <h1>
+
+                Hey
+
+                <span id="introName">
+                    Nasrin
+                </span>
+
+                ❤️
+
+            </h1>
+
+            <p class="intro-text">
+
+                আজকের দিনটা তোমার জন্য—একটু হাসি, একটু আনন্দ আর অনেকগুলো সুন্দর শুভকামনা নিয়ে। ❤️
+
+            </p>
+
+            <button
+                id="startButton"
+                class="primary-button"
+                type="button"
+            >
+
+                Open Your Surprise ♥️
+
+            </button>
+
+            <div class="creator-credit">
+
+                Made with ❤️ by
+
+                <strong>
+                    JEET BANERJEE
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SCREEN 2
+    ====================================================== -->
+
+    <section
+        id="treeScreen"
+        class="screen"
+    >
+
+        <div class="tree-top-text">
+
+            Something beautiful is growing
+            for you... ✨
+
+        </div>
+
+
+        <canvas id="treeCanvas"></canvas>
+
+
+        <div class="tree-message">
+
+            <div id="messageLines">
+
+                <p>
+                    আমার প্রিয় পাখি,
+                    <span class="recipient-name">Nasrin</span> ❤️
+                </p>
+
+                <p>
+                    শুভ জন্মদিন, পাখি! 🎂🎉
+                </p>
+
+                <p>
+                    তোমার জীবনের প্রতিটি দিন
+                    আনন্দ আর শান্তিতে ভরে উঠুক। 🤍
+                </p>
+
+                <p>
+                    তোমার ছোট-বড় সব স্বপ্ন
+                    একদিন সুন্দরভাবে পূরণ হোক। ✨
+                </p>
+
+                <p>
+                    সবসময় এমনই হাসিখুশি থেকো,
+                    তোমার হাসিটা দারুণ! 💕
+                </p>
+
+                <p>
+                    আমাদের এই সুন্দর বন্ধুত্বে
+                    আরও অনেক ভালো স্মৃতি যোগ হোক। 🥹
+                </p>
+
+                <p>
+                    দূরে থাকি বা কাছে—তোমার ভালো থাকা
+                    আর আনন্দের জন্য শুভকামনা সবসময় থাকবে। ❤️
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <button
+            id="continueButton"
+            class="secondary-button"
+            type="button"
+        >
+
+            There's more... ✨
+
+        </button>
+
+
+        <div class="bottom-credit">
+
+            Made with ❤️ by
+
+            <strong>
+                JEET BANERJEE
+            </strong>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SCREEN 3
+    ====================================================== -->
+
+    <section
+        id="memories"
+        class="screen"
+    >
+
+        <div class="section-container">
+
+            <p class="eyebrow">
+
+                Just for
+
+                <span class="recipient-name">
+                    Nasrin
+                </span>
+
+            </p>
+
+
+            <h2>
+
+                You make ordinary moments
+
+                <br>
+
+                feel
+
+                <span>
+                    special.
+                </span>
+
+            </h2>
+
+
+            <div class="memory-grid">
+
+
+                <div class="memory-card">
+
+                    <div class="memory-icon">
+                        😊
+                    </div>
+
+                    <h3>
+                        Your Smile
+                    </h3>
+
+                    <p>
+
+                        Never stop smiling.
+                        It makes everything around
+                        you a little brighter.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="memory-card">
+
+                    <div class="memory-icon">
+                        ✨
+                    </div>
+
+                    <h3>
+                        Your Energy
+                    </h3>
+
+                    <p>
+
+                        You have a special way
+                        of making ordinary moments
+                        memorable.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="memory-card">
+
+                    <div class="memory-icon">
+                        ❤️
+                    </div>
+
+                    <h3>
+                        Simply You
+                    </h3>
+
+                    <p>
+
+                        You don't need to change.
+                        Being yourself is already
+                        something beautiful.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- Best Friend Notice -->
+            <div class="best-friend-notice" style="
+                max-width: 680px;
+                margin: 28px auto 24px;
+                padding: 22px 20px;
+                border: 1px solid rgba(255,255,255,0.28);
+                border-radius: 20px;
+                background: linear-gradient(135deg, rgba(255,255,255,0.13), rgba(255,190,220,0.10));
+                box-shadow: 0 12px 35px rgba(0,0,0,0.16);
+                text-align: center;
+                color: inherit;
+                backdrop-filter: blur(10px);
+            ">
+                <div style="font-size: 28px; margin-bottom: 8px;">🕊️💗</div>
+                <p style="margin: 0 0 10px; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8;">
+                    A Little Best Friend Notice
+                </p>
+                <h3 style="margin: 0 0 12px; font-size: 22px;">
+                    For my lovely Pakhi, Nasrin 💕
+                </h3>
+                <p style="margin: 0; line-height: 1.8; font-size: 15px;">
+                    একটা কথা সবসময় মনে রেখো, পাখি—তুমি আমার কাছে খুব ভালো একজন বন্ধু।
+                    তোমার হাসি, তোমার কথা আর তোমার ছোট ছোট দুষ্টুমি বন্ধুত্বের মুহূর্তগুলোকে
+                    সুন্দর করে তোলে। জীবনে যত ব্যস্ততাই আসুক, তোমার জন্য আমার শুভকামনা
+                    সবসময় থাকবে। মন খারাপ হলে মনে রেখো, তোমার এই বন্ধুটি তোমার ভালো
+                    থাকাটাই চায়। সবসময় হাসিখুশি থেকো, পাখি। 🥹❤️
+                </p>
+                <p style="margin: 14px 0 0; font-weight: 600;">
+                    তোমার Best Friend-এর পক্ষ থেকে — অনেক অনেক শুভকামনা ✨
+                </p>
+            </div>
+
+            <button
+                id="pokemonButton"
+                class="primary-button"
+                type="button"
+            >
+
+                Your Final Surprise ⚡
+
+            </button>
+
+
+            <div class="static-credit">
+
+                Made with ❤️ by
+
+                <strong>
+                    JEET BANERJEE
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SCREEN 4
+    ====================================================== -->
+
+    <section
+        id="pokemonScreen"
+        class="screen"
+    >
+
+        <div class="pokemon-scene">
+
+
+            <!-- Poké Ball area -->
+
+            <div
+                id="pokemonIntro"
+                class="pokemon-intro"
+            >
+
+                <p class="eyebrow">
+
+                    One last surprise...
+
+                </p>
+
+
+                <h2 class="pokemon-title">
+
+                    Something special
+                    is waiting for you ❤️
+
+                </h2>
+
+
+                <div
+                    id="pokeball"
+                    class="pokeball"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Open the surprise"
+                >
+
+                    <div class="pokeball-aura"></div>
+
+                    <div class="pokeball-top"></div>
+
+                    <div class="pokeball-bottom"></div>
+
+                    <div class="pokeball-line"></div>
+
+                    <div class="pokeball-center">
+
+                        <div class="pokeball-center-inner"></div>
+
+                    </div>
+
+                    <div class="pokeball-shine"></div>
+
+                </div>
+
+
+                <p
+                    id="pokeballHint"
+                    class="pokeball-hint"
+                >
+
+                    Tap the Poké Ball ⚡
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =================================================
+                 PHOTO
+
+                 Put recipient photo here:
+
+                 recipient.jpg
+            ================================================== -->
+
+            <div
+                id="photoReveal"
+                class="photo-reveal"
+            >
+
+                <div class="photo-aura"></div>
+
+
+                <div class="photo-frame">
+
+                    <img
+                        src="recipient.jpg"
+                        alt="Birthday recipient"
+                    >
+
+                </div>
+
+
+                <h3>
+
+                    পাখি, তোমার জন্য স্পেশাল birthday guest! 🥳
+
+                </h3>
+
+
+                <p>
+
+                    Happy Birthday,
+
+                    <span class="recipient-name">
+                        Nasrin
+                    </span>
+
+                    ! 🎂✨
+
+                </p>
+
+
+                <p class="photo-message">
+
+                    আজকের দিনে একটু বেশি হাসবে, একটু বেশি মজা করবে—কারণ আজকের দিনটা একদম তোমার! 😂🎂❤️
+
+                </p>
+
+
+                <button
+                    id="finalButton"
+                    class="primary-button"
+                    type="button"
+                >
+
+                    One Last Surprise ❤️
+
+                </button>
+
+            </div>
+
+
+            <div class="bottom-credit">
+
+                Made with ❤️ by
+
+                <strong>
+                    JEET BANERJEE
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         SCREEN 5
+    ====================================================== -->
+
+    <section
+        id="finalScreen"
+        class="screen"
+    >
+
+        <div class="final-content">
+
+
+            <div class="final-heart">
+                ❤️
+            </div>
+
+
+            <p class="eyebrow">
+                Happy Birthday
+            </p>
+
+
+            <h1 id="finalName">
+                Nasrin
+            </h1>
+
+
+            <div class="final-message">
+
+                <p>
+                    প্রিয় পাখি Nasrin, শুভ জন্মদিন! 🎂💗
+                    আজকের দিনটা তোমার জীবনে অনেক আনন্দ,
+                    হাসি আর সুন্দর মুহূর্ত নিয়ে আসুক।
+                </p>
+
+                <p>
+                    তোমার প্রতিটি সকাল নতুন আশা নিয়ে শুরু হোক,
+                    প্রতিটি স্বপ্ন পূরণের পথে এগিয়ে যাক।
+                    জীবনে সুখ, শান্তি, সুস্থতা আর সাফল্য
+                    সবসময় তোমার সঙ্গী হোক। ✨
+                </p>
+
+                <p>
+                    তুমি আমার খুব ভালো একজন Best Friend।
+                    তোমার সঙ্গে কাটানো ছোট ছোট কথার মুহূর্তগুলোও
+                    বন্ধুত্বকে সুন্দর করে তোলে।
+                    তাই কখনো নিজের সুন্দর মনটা বদলে ফেলো না।
+                </p>
+
+                <p class="special">
+                    অনেক দূর এগিয়ে যাও, মন খুলে হাসো,
+                    আর সবসময় ভালো থেকো আমার পাখি।
+                    তোমার জন্য রইল অনেক দোয়া ও শুভকামনা। 🥹❤️
+                </p>
+
+            </div>
+
+
+            <div class="final-love">
+
+                তোমার Best Friend-এর পক্ষ থেকে—অনেক ভালোবাসা ও শুভকামনা, পাখি ❤️
+
+            </div>
+
+
+            <div class="final-credit">
+
+                Made with ❤️ by
+
+                <strong>
+                    JEET BANERJEE
+                </strong>
+
+            </div>
+
+
+            <button
+                id="replayButton"
+                class="outline-button"
+                type="button"
+            >
+
+                Watch Again ↻
+
+            </button>
+
+
+        </div>
+
+
+        <div id="confetti"></div>
+
+    </section>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
